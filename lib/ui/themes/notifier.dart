@@ -1,35 +1,35 @@
-// import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
-// import '../../services/locator.dart';
-// import '../../services/storage_service.dart';
+import '../../services/locator.dart';
+import '../../services/storage_service.dart';
 
-// class ThemeNotifier extends ChangeNotifier {
-//   ThemeMode _themeMode = ThemeMode.system;
+class ThemeNotifier extends ChangeNotifier {
+  ThemeMode _themeMode = ThemeMode.system;
 
-//   ThemeMode get themeMode => _themeMode;
+  ThemeMode get themeMode => _themeMode;
 
-//   ThemeNotifier() {
-//     _loadTheme();
-//   }
+  ThemeNotifier() {
+    _loadTheme();
+  }
 
-//   void _loadTheme() async {
-//     _themeMode = locator<StorageService>().getThemeMode();
-//     notifyListeners();
-//   }
+  void _loadTheme() async {
+    _themeMode = locator<StorageService>().getThemeMode();
+    notifyListeners();
+  }
 
-//   void setThemeMode(ThemeMode themeMode) async {
-//     if (_themeMode == themeMode) return;
+  void setThemeMode(ThemeMode themeMode) async {
+    if (_themeMode == themeMode) return;
 
-//     _themeMode = themeMode;
-//     await locator<StorageService>().saveThemeMode(themeMode);
-//     notifyListeners();
-//   }
+    _themeMode = themeMode;
+    await locator<StorageService>().saveThemeMode(themeMode);
+    notifyListeners();
+  }
 
-//   void toggleTheme() {
-//     if (_themeMode == ThemeMode.light) {
-//       setThemeMode(ThemeMode.dark);
-//     } else {
-//       setThemeMode(ThemeMode.light);
-//     }
-//   }
-// }
+  void toggleTheme() {
+    if (_themeMode == ThemeMode.light) {
+      setThemeMode(ThemeMode.dark);
+    } else {
+      setThemeMode(ThemeMode.light);
+    }
+  }
+}

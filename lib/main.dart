@@ -1,4 +1,5 @@
 import 'package:dashboard/app_init.dart';
+import 'package:dashboard/utils/screen_size.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,21 +10,16 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeServices();
   setUrlStrategy(PathUrlStrategy());
-  runApp(const ProviderScope(child: MyApp()));
-}
-
-class MyApp extends ConsumerWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return ScreenUtilInit(
-      designSize: const Size(1920, 1080), 
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) {
-        return const AppInit();
-      },
-    );
-  }
+  runApp(
+    ProviderScope(
+      child: ScreenUtilInit(
+        designSize: getDesignSize(),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) {
+          return const AppInit();
+        },
+      ),
+    ),
+  );
 }
